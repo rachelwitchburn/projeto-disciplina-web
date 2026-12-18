@@ -39,3 +39,18 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/src/generated/prisma
+
+# skills de IA criadas pelo prisma init
+.agents/
+.claude/
+.windsurf/
+skills-lock.json
+
+# cliente prisma gerado
+src/generated/
+
+# env
+.env
+!.env.example
