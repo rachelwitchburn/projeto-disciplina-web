@@ -11,3 +11,171 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+
+// tabelas do relacionamento do projeto:
+
+// usuario dentro de um projeto 
+enum PapelProjeto {
+  ADMINISTRADOR
+  MEMBRO
+}
+
+enum StatusProjeto {
+  PLANEJAMENTO
+  EM_ANDAMENTO
+  CONCLUIDO
+  CANCELADO
+}
+
+enum StatusTarefa {
+  PENDENTE
+  EM_ANDAMENTO
+  CONCLUIDA
+}
+
+enum Prioridade {
+  BAIXA
+  MEDIA
+  ALTA
+}
+
+//tipos de alteracao registrado no historico da tarefa 
+enum TipoOperacao {
+  CRIACAO
+  STATUS
+  PRIORIDADE
+  PRAZO
+  RESPONSAVEL_ADICIONADO
+  RESPONSAVEL_REMOVIDO
+  TITULO
+  DESCRICAO
+}
+
+
+model Usuario {
+  id        String   @id @default(uuid())
+  nome      String
+  email     String   @unique // n permite 2 usuarios com o mesmo email 
+  senha     String           // bcryptjs
+  criadoEm  DateTime @default(now())
+
+//relacionamento 1 -> usuario n..n projeto 
+  projetos     MembroProjeto[]
+
+// relacionamento 3 -> usuario n..n tarefa 
+  tarefas      ResponsavelTarefa[]
+
+// relacionamento 5 -> usuario 1..n comentario 
+  comentarios  Comentario[]
+
+// relacionamento 7 -> usuario 1..n historico tarefa 
+  historicos   HistoricoTarefa[]
+}
+
+
+model Projeto {
+  id                    String        @id @default(uuid())
+  nome                  String
+  descricao             String?
+  dataInicio            DateTime
+  dataPrevistaConclusao DateTime
+  status                StatusProjeto @default(PLANEJAMENTO)
+  criadoEm              DateTime      @default(now())
+  atualizadoEm          DateTime      @updatedAt
+
+//relacionamento 1 -> projeto n..n usuario 
+// o admin do projeto é o membro com papel ADMINISTRADOR
+  membros  MembroProjeto[]
+
+// relacionamento 2-> projeto 1..tarefa 
+  tarefas  Tarefa[]
+}
+
+// tabela associativa (usuario n..n projeto)
+model MembroProjeto {
+  projetoId String
+  usuarioId String
+  papel     PapelProjeto @default(MEMBRO) // papel do usuário neste projeto
+  entrouEm  DateTime     @default(now())
+
+// se o projeto ou usuario forem excluidos, a participação some junto
+  projeto Projeto @relation(fields: [projetoId], references: [id], onDelete: Cascade)
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+// chave primaria composta, impede de add o mesmo usuario duas vezes
+  @@id([projetoId, usuarioId])
+}
+
+model Tarefa {
+  id           String       @id @default(uuid())
+  titulo       String
+  descricao    String?
+  prioridade   Prioridade   @default(MEDIA)
+  status       StatusTarefa @default(PENDENTE)
+  criadoEm     DateTime     @default(now())
+  prazo        DateTime
+  atualizadoEm DateTime     @updatedAt
+  projetoId    String
+
+//relacionamento 2 -> tarefa n..1 Projeto
+  projeto      Projeto             @relation(fields: [projetoId], references: [id], onDelete: Cascade)
+  
+//relacionamento 3-> tarefa n..n usuario 
+  responsaveis ResponsavelTarefa[]
+
+//relacionamento 4 -> tarefa1..n comentario
+  comentarios  Comentario[]
+
+// relacionamento 6 -> tarefa 1..n historico tarefa 
+  historico    HistoricoTarefa[]
+
+  @@index([projetoId])
+}
+
+model ResponsavelTarefa {
+  tarefaId  String // FK pra tarefa
+  usuarioId String // FK pra usuario
+
+  tarefa  Tarefa  @relation(fields: [tarefaId], references: [id], onDelete: Cascade)
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+//PK composta 
+  @@id([tarefaId, usuarioId])
+}
+
+model Comentario {
+  id           String   @id @default(uuid())
+  conteudo     String
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+  tarefaId     String // FK pra tarefa 
+  autorId      String // FK pra usuario (autor)
+
+//relacionamento 4 -> comentario n..1 tarefa 
+  tarefa Tarefa  @relation(fields: [tarefaId], references: [id], onDelete: Cascade)
+
+// relacionamento 5 -> comentario n..1 usuario
+  autor  Usuario @relation(fields: [autorId], references: [id], onDelete: Cascade)
+
+  @@index([tarefaId])
+}
+
+model HistoricoTarefa {
+  id            String       @id @default(uuid())
+  tipo          TipoOperacao
+  valorAnterior String?
+  valorNovo     String?
+  criadoEm      DateTime     @default(now())
+  tarefaId      String
+  usuarioId     String
+
+//relacionamento 6 -> historico tarefa n..1 tarefa 
+  tarefa  Tarefa  @relation(fields: [tarefaId], references: [id], onDelete: Cascade)
+
+//relacionamento 7 -> historico tarefa n..1 usuario 
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@index([tarefaId])
+  
+}
