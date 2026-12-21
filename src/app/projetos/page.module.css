@@ -1,0 +1,130 @@
+.subtitulo {
+  margin: 0 0 20px;
+  color: var(--cor-texto-suave);
+}
+
+/* filtros por papel */
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.filtro {
+  font: inherit;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px;
+  background: var(--cor-superficie);
+  color: var(--cor-texto-suave);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.filtro:hover:not(:disabled) {
+  color: var(--cor-texto);
+  border-color: var(--cor-borda-forte);
+}
+
+/* a segunda linha impede o hover de trocar as cores do selecionado */
+.filtro[aria-pressed="true"],
+.filtro[aria-pressed="true"]:hover:not(:disabled) {
+  background: var(--cor-selecionado);
+  border-color: var(--cor-selecionado-borda);
+  color: var(--cor-selecionado-texto);
+}
+
+.filtro:focus-visible {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 2px;
+}
+
+.filtro:disabled {
+  cursor: wait;
+}
+
+.contador {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #efeff3;
+  color: #55586f;
+  font-size: 12px;
+  text-align: center;
+}
+
+.filtro[aria-pressed="true"] .contador {
+  background: var(--cor-selecionado-texto);
+  color: var(--cor-texto);
+}
+
+/* grade de cartões */
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 16px;
+}
+
+/* cartão piscando enquanto carrega */
+.esqueleto {
+  height: 290px;
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  animation: piscar 1.2s ease-in-out infinite;
+}
+
+@keyframes piscar {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esqueleto {
+    animation: none;
+  }
+}
+
+/* erro e lista vazia */
+
+.estado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.estado strong {
+  font-size: 16px;
+}
+
+.estado p {
+  margin: 0 0 8px;
+  color: var(--cor-texto-suave);
+}
+
+.iconeVazio {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--cor-destaque-suave);
+  color: var(--cor-texto);
+  margin-bottom: 4px;
+}
+
+.semResultado {
+  color: var(--cor-texto-suave);
+}
