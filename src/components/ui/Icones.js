@@ -21,23 +21,13 @@ function Icone({ tamanho = 20, children, ...resto }) {
 export function IconeLogo({ tamanho = 32 }) {
   return (
     <svg width={tamanho} height={tamanho} viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="10" fill="#006ee9" />
-      <circle cx="16" cy="16" r="7" fill="none" stroke="#d0ffa4" strokeWidth="2.2" />
-      <circle cx="16" cy="16" r="2.4" fill="#e8a0ff" />
+      <rect width="32" height="32" rx="10" fill="#1c1c1c" />
+      <circle cx="16" cy="16" r="7" fill="none" stroke="#e6f98c" strokeWidth="2.2" />
+      <circle cx="16" cy="16" r="2.4" fill="#2a9d8f" />
     </svg>
   );
 }
 
-export function IconeGrade(props) {
-  return (
-    <Icone {...props}>
-      <rect x="3.5" y="3.5" width="7" height="7" rx="2" />
-      <rect x="13.5" y="3.5" width="7" height="7" rx="2" />
-      <rect x="3.5" y="13.5" width="7" height="7" rx="2" />
-      <rect x="13.5" y="13.5" width="7" height="7" rx="2" />
-    </Icone>
-  );
-}
 
 export function IconePasta(props) {
   return (
@@ -47,26 +37,7 @@ export function IconePasta(props) {
   );
 }
 
-export function IconeGrafico(props) {
-  return (
-    <Icone {...props}>
-      <path d="M4 20h16" />
-      <path d="M7 16v-4" />
-      <path d="M12 16V8" />
-      <path d="M17 16v-6" />
-    </Icone>
-  );
-}
 
-export function IconeSair(props) {
-  return (
-    <Icone {...props}>
-      <path d="M14 4h3.5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H14" />
-      <path d="M10 16l-4-4 4-4" />
-      <path d="M6 12h9" />
-    </Icone>
-  );
-}
 
 export function IconeInfo(props) {
   return (
@@ -119,6 +90,34 @@ export function IconeMais(props) {
     <Icone {...props}>
       <path d="M12 5v14" />
       <path d="M5 12h14" />
+    </Icone>
+  );
+}
+
+export function IconeCalendario(props) {
+  return (
+    <Icone {...props}>
+      <rect x="4" y="5" width="16" height="15" rx="2" />
+      <path d="M4 10h16" />
+      <path d="M9 3v4" />
+      <path d="M15 3v4" />
+    </Icone>
+  );
+}
+
+export function IconeEscudo(props) {
+  return (
+    <Icone {...props}>
+      <path d="M12 3.5l7 3v5c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9v-5z" />
+    </Icone>
+  );
+}
+
+export function IconeUsuario(props) {
+  return (
+    <Icone {...props}>
+      <circle cx="12" cy="8.5" r="3.5" />
+      <path d="M5 19.5c1.2-3.2 3.8-5 7-5s5.8 1.8 7 5" />
     </Icone>
   );
 }

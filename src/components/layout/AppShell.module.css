@@ -36,28 +36,10 @@
   align-items: center;
   gap: 10px;
   padding: 0 8px;
-  color: #fff;
+  color: var(--cor-lateral-texto);
   font-size: 20px;
   font-weight: 600;
   text-decoration: none;
-}
-
-.navegacao {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.secao {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.tituloSecao {
-  padding: 0 10px;
-  font-size: 12px;
-  color: var(--cor-lateral-suave);
 }
 
 .menu {
@@ -85,27 +67,23 @@
 }
 
 .itemMenu:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.05);
 }
 
 .itemMenu:focus-visible {
-  outline: 2px solid var(--cor-destaque-suave);
+  outline: 2px solid var(--cor-primaria);
   outline-offset: 1px;
 }
 
 .itemMenuAtivo,
 .itemMenuAtivo:hover {
   background: var(--cor-destaque-suave);
-  color: var(--cor-lateral);
+  color: var(--cor-texto);
   font-weight: 500;
 }
 
 .itemMenuAtivo svg {
-  color: var(--cor-lateral);
-}
-
-.rodapeLateral {
-  margin-top: auto;
+  color: var(--cor-texto);
 }
 
 /* -------area principal ----- */
@@ -136,7 +114,7 @@
   font-weight: 600;
 }
 
-/* Caminho: web, meus projetos, proj novo */
+/* caminho: web / meus projetos / novo projeto */
 .caminho ol {
   display: flex;
   flex-wrap: wrap;
@@ -167,18 +145,6 @@
   align-items: center;
   gap: 10px;
   flex-shrink: 0;
-}
-
-.avatar {
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--cor-violeta);
-  color: var(--cor-lateral);
-  font-size: 13px;
-  font-weight: 600;
 }
 
 .conteudo {

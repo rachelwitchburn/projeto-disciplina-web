@@ -13,7 +13,7 @@ const VALORES_VAZIOS = {
   status: "PLANEJAMENTO",
 };
 
-// formulario do projeto 
+// mesmas regras do service, o backend valida de novo
 
 function validar(valores) {
   const erros = {};
@@ -45,7 +45,7 @@ function MensagemErro({ campo, erros }) {
   );
 }
 
-// FORMULARIO: 
+// reutilizado na criação e na edição (valoresIniciais)
 export default function ProjetoForm({
   valoresIniciais,
   onEnviar,

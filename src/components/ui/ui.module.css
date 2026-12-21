@@ -2,48 +2,53 @@
 
 .tema {
 
-  --cor-fundo-externo: #00004d; /* background */
-  --cor-fundo: #f9f8f4;
+  --cor-fundo-externo: #5f5e69; /* background */
+  --cor-fundo: #f4f4f2;
   --cor-superficie: #ffffff;
-  --cor-borda: #e7e6f0;
-  --cor-borda-forte: #d5d4e3;
+  --cor-borda: #e6e6e3;
+  --cor-borda-forte: #d2d2cf;
 
-  /* menu lateral */
-  --cor-lateral: #000181;
-  --cor-lateral-texto: #e6e8ff;
-  --cor-lateral-suave: #9ea2e0;
+  /* menu lateral (cinza claro) */
+  --cor-lateral: #e4e4e1;
+  --cor-lateral-texto: #1c1c1c;
+  --cor-lateral-suave: #7a7a76;
 
-  /* botoes principais */
-  --cor-primaria: #006ee9;
-  --cor-primaria-escura: #0058bb;
-  --cor-primaria-suave: #eef0fb;
-  --cor-destaque: #000181;
-  --cor-destaque-escuro: #000181;
-  --cor-destaque-suave: #d0ffa4;
-  --cor-violeta: #e8a0ff;
-  --cor-violeta-suave: #f6e0ff;
-  --cor-info-suave: #dcf7ff;
+  /* botoes principais (pretos) */
+  --cor-primaria: #1c1c1c;
+  --cor-primaria-escura: #000000;
+  --cor-primaria-suave: #f0f0ed;
 
-  --cor-texto: #14163a;
-  --cor-texto-suave: #6c6f8a;
+  /* destaques */
+  --cor-destaque-suave: #e6f98c; /* item ativo do menu */
+  --cor-acento: #2a9d8f; /* barras de progresso */
+  --cor-acento-suave: #d8f0ec;
+  --cor-info-suave: #f3fcc4;
 
-  /* numeros */
+  /* item selecionado (filtros, status): fundo preto com texto lima */
+  --cor-selecionado: #1c1c1c;
+  --cor-selecionado-borda: #1c1c1c;
+  --cor-selecionado-texto: #e6f98c;
+
+  --cor-texto: #1c1c1c;
+  --cor-texto-suave: #74746f;
+
+  /* mensagens de sucesso e erro */
   --cor-sucesso: #128a00;
-  --cor-sucesso-suave: #e9ffd4;
+  --cor-sucesso-suave: #eefbb8;
   --cor-erro: #d1002f;
   --cor-erro-suave: #ffe3ea;
-  --cor-alerta: #00508f;
-  --cor-alerta-suave: #dcf7ff;
 
   --raio-pequeno: 10px;
   --raio: 16px;
   --raio-grande: 28px;
-  --sombra-leve: 0 1px 2px rgba(20, 22, 58, 0.05);
-  --sombra: 0 1px 2px rgba(20, 22, 58, 0.04), 0 8px 24px rgba(20, 22, 58, 0.07);
+  --sombra-leve: 0 1px 2px rgba(28, 28, 28, 0.05);
+  --sombra: 0 1px 2px rgba(28, 28, 28, 0.04), 0 8px 24px rgba(28, 28, 28, 0.07);
 
   font-family: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 14px;
   color: var(--cor-texto);
+  /* o globals.css liga o modo escuro do navegador e deixava o ícone do calendário branco */
+  color-scheme: light;
 }
 
 /* cartao */
@@ -62,7 +67,7 @@
   font-weight: 500;
   min-height: 38px;
   padding: 0 16px;
-  border-radius: 10px;
+  border-radius: 999px;
   border: 1px solid transparent;
   display: inline-flex;
   align-items: center;
@@ -154,6 +159,12 @@
 
 .campoInvalido:focus {
   box-shadow: 0 0 0 3px var(--cor-erro-suave);
+}
+
+/* ícone do calendário nos campos de data */
+.campo::-webkit-calendar-picker-indicator {
+  opacity: 0.85;
+  cursor: pointer;
 }
 
 textarea.campo {
@@ -255,4 +266,41 @@ textarea.campo {
     right: 16px;
     bottom: 16px;
   }
+}
+
+/* badges de status e papel */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.badgeAzul {
+  background: var(--cor-acento-suave);
+  color: #1d6f65;
+}
+
+.badgeLima {
+  background: #eefbb8;
+  color: #4d5a00;
+}
+
+.badgeVioleta {
+  background: #fde5d8;
+  color: #9a4a22;
+}
+
+.badgeNoite {
+  background: var(--cor-primaria);
+  color: #ffffff;
+}
+
+.badgeCinza {
+  background: #efeff3;
+  color: #55586f;
 }

@@ -11,13 +11,12 @@ import ui from "@/components/ui/ui.module.css";
 import estilos from "./page.module.css";
 
 const CAMINHO = [
-  { rotulo: "Web", href: "/" },
   { rotulo: "Meus Projetos", href: "/projetos" },
-  { rotulo: "Novo Projeto" },
+  { rotulo: "Novo projeto" },
 ];
 
 
-// TELA PRA CRIAR NOVO PROJETO
+// tela de criar projeto
 
 export default function NovoProjetoPage() {
   const router = useRouter();
@@ -60,7 +59,6 @@ export default function NovoProjetoPage() {
       throw erro;
     }
 
-    // PRA FAZER: quando a tela incial do projeto existir tem que redirecionar para /projetos/[id]
     setChaveFormulario((chave) => chave + 1);
 
     setAviso({
