@@ -1,8 +1,8 @@
 import { prisma } from "@/lib/prisma";
 import { ErroNegocio } from "@/lib/erros";
 
-/* retorna o usuário autenticado que fez a requisição, ou lança erro 401
- */
+// provisório: usa DEV_USUARIO_ID até o login com jwt (módulo 1) ficar pronto
+// quando ficar, só muda o corpo da função, as rotas continuam iguais
 export async function exigirUsuarioLogado(_request) {
   const usuarioId = process.env.DEV_USUARIO_ID;
 

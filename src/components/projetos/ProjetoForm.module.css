@@ -49,10 +49,12 @@
   border-color: var(--cor-borda-forte);
 }
 
-.opcaoStatus[aria-checked="true"] {
-  background: var(--cor-primaria);
-  border-color: var(--cor-primaria);
-  color: #fff;
+/* a segunda linha impede o hover de trocar as cores do selecionado */
+.opcaoStatus[aria-checked="true"],
+.opcaoStatus[aria-checked="true"]:hover:not(:disabled) {
+  background: var(--cor-selecionado);
+  border-color: var(--cor-selecionado-borda);
+  color: var(--cor-selecionado-texto);
 }
 
 .opcaoStatus:focus-visible {

@@ -2,10 +2,20 @@ import { NextResponse } from "next/server";
 import { exigirUsuarioLogado } from "@/lib/auth";
 import { respostaDeErro } from "@/lib/api";
 import { ErroNegocio } from "@/lib/erros";
-import { criarProjeto } from "@/services/projetoService";
+import { criarProjeto, listarProjetosDoUsuario } from "@/services/projetoService";
 
-// POST /api/projetos — cria um novo projeto
-//ROTA DA API
+// GET /api/projetos: projetos que o usuário participa
+export async function GET(request) {
+  try {
+    const usuario = await exigirUsuarioLogado(request);
+    const projetos = await listarProjetosDoUsuario(usuario.id);
+    return NextResponse.json(projetos);
+  } catch (erro) {
+    return respostaDeErro(erro);
+  }
+}
+
+// POST /api/projetos: cria um projeto
 
 export async function POST(request) {
   try {

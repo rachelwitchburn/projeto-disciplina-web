@@ -87,3 +87,60 @@ export async function criarProjeto(dados, usuarioId) {
     },
   });
 }
+
+// projetos do usuário, com o papel dele e o progresso, mais recentes primeiro
+export async function listarProjetosDoUsuario(usuarioId) {
+  const participacoes = await prisma.membroProjeto.findMany({
+    where: { usuarioId },
+    orderBy: { projeto: { atualizadoEm: "desc" } },
+    select: {
+      papel: true,
+      projeto: {
+        select: {
+          id: true,
+          nome: true,
+          descricao: true,
+          status: true,
+          dataInicio: true,
+          dataPrevistaConclusao: true,
+          atualizadoEm: true,
+          membros: {
+            orderBy: { entrouEm: "asc" },
+            select: {
+              papel: true,
+              usuario: { select: { id: true, nome: true } },
+            },
+          },
+          _count: { select: { tarefas: true } },
+          tarefas: {
+            where: { status: "CONCLUIDA" },
+            select: { id: true },
+          },
+        },
+      },
+    },
+  });
+
+  return participacoes.map(({ papel, projeto }) => {
+    const totalTarefas = projeto._count.tarefas;
+    const tarefasConcluidas = projeto.tarefas.length;
+
+    return {
+      id: projeto.id,
+      nome: projeto.nome,
+      descricao: projeto.descricao,
+      status: projeto.status,
+      dataInicio: projeto.dataInicio,
+      dataPrevistaConclusao: projeto.dataPrevistaConclusao,
+      atualizadoEm: projeto.atualizadoEm,
+      papel, // papel do usuário logado nesse projeto
+      totalTarefas,
+      tarefasConcluidas,
+      progresso: totalTarefas === 0 ? 0 : Math.round((tarefasConcluidas / totalTarefas) * 100),
+      administradores: projeto.membros
+        .filter((membro) => membro.papel === "ADMINISTRADOR")
+        .map((membro) => membro.usuario.nome),
+      participantes: projeto.membros.map((membro) => membro.usuario),
+    };
+  });
+}

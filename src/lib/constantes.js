@@ -12,3 +12,11 @@ export const PAPEL_PROJETO = {
   ADMINISTRADOR: "Administrador",
   MEMBRO: "Membro",
 };
+
+// cor do badge de cada status
+export const TOM_STATUS_PROJETO = {
+  PLANEJAMENTO: "violeta",
+  EM_ANDAMENTO: "azul",
+  CONCLUIDO: "lima",
+  CANCELADO: "cinza",
+};
